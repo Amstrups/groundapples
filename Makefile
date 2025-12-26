@@ -1,13 +1,15 @@
 TARGET   = groundapples
 
-CC      = clang    
-CFLAGS 	= -MJ 'compile_commands.json' -std=c11 -Wall -I .
+CC      = clang
+#CFLAGS 	= -MJ 'compile_commands.json' -Wall -I .
+CFLAGS 	= -Wall -I .
+CVER 		= -std=c11
 
 # build directories
 BIN      = build/bin
 OBJ      = build/obj
 SRC      = src
-INCLUDE = src/include
+INCLUDE  = include
 
 # gathers all .c files in /src
 SRCS     = $(wildcard $(SRC)/*.c)
@@ -17,32 +19,20 @@ OBJS     = $(patsubst $(SRC)/%.c,$(OBJ)/%.o,$(SRCS))
 EXE      = $(BIN)/groundapples
 
 list:
-	echo $(OBJS)
+	echo $(OBJS); echo $(SRCS); echo $(INCLUDES)
 
 # clever compile mapping for inputs to needed object files
-# %.o: src/includes/%.h src/%.c
+# %.o: includes/%.h src/%.c
 $(OBJ)/%.o: $(INCLUDE)/%.h $(SRC)/%.c
-	echo "{$<}"
-#$(CC) $(CFLAGS) $< -o $@
+	$(CC) $(CVER) $(CFLAGS) $< -o $@
 
 # compiles object files to exec
 go: 
-	$(CC) $(CFLAGS) $(SRCS) $(INCLUDES) -o $(EXE)
+	$(CC) $(CVER) $(CFLAGS) $(OBJS) -o $(EXE)
+
+single:
+	$(CC) $(CVER) $(CFLAGS) $(SRC)/groundapples.c -o $(EXE)
 
 run:
 	$(EXE)
-	
-######
 
-
-# SOURCES  := $(wildcard $(SRC)/*.c)
-# OBJECTS  := $(SOURCES:%.c=$(OBJ)/%.o)
-# 
-# 
-# $(BINDIR)/$(TARGET): $(OBJECTS)
-#     @$(LINKER) $(OBJECTS) $(LFLAGS) -o $@
-#     @echo "Linking complete!"
-# 
-# $(OBJECTS): $(OBJDIR)/%.o : $(SRCDIR)/%.c
-#     @$(CC) $(CFLAGS) -c $< -o $@
-#     @echo "Compiled "$<" successfully!"
