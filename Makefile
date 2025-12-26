@@ -10,6 +10,7 @@ BIN      = build/bin
 OBJ      = build/obj
 SRC      = src
 INCLUDE  = include
+LIB = lib
 
 # gathers all .c files in /src
 SRCS     = $(wildcard $(SRC)/*.c)
@@ -18,8 +19,10 @@ INCLUDES = $(wildcard $(INCLUDE)/*.h)
 OBJS     = $(patsubst $(SRC)/%.c,$(OBJ)/%.o,$(SRCS))
 EXE      = $(BIN)/groundapples
 
+GLFWFLAGS = -L$(LIB)/glfw -lglfw
+
 simple:
-	$(CC) $(CVER) $(CFLAGS) $(SRCS) -o $(EXE)
+	$(CC) $(CVER) $(CFLAGS) $(GLFWFLAGS) $(SRCS) -o $(EXE)
 
 run:
 	$(EXE)
