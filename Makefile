@@ -2,7 +2,7 @@ TARGET   = groundapples
 
 CC      = clang
 #CFLAGS 	= -MJ 'compile_commands.json' -Wall -I .
-CFLAGS 	= -Wall -I .
+CFLAGS 	= -Wall -I ./INCLUDE
 CVER 		= -std=c11
 
 # build directories
@@ -18,20 +18,8 @@ INCLUDES = $(wildcard $(INCLUDE)/*.h)
 OBJS     = $(patsubst $(SRC)/%.c,$(OBJ)/%.o,$(SRCS))
 EXE      = $(BIN)/groundapples
 
-list:
-	echo $(OBJS); echo $(SRCS); echo $(INCLUDES)
-
-# clever compile mapping for inputs to needed object files
-# %.o: includes/%.h src/%.c
-$(OBJ)/%.o: $(INCLUDE)/%.h $(SRC)/%.c
-	$(CC) $(CVER) $(CFLAGS) $< -o $@
-
-# compiles object files to exec
-go: 
-	$(CC) $(CVER) $(CFLAGS) $(OBJS) -o $(EXE)
-
-single:
-	$(CC) $(CVER) $(CFLAGS) $(SRC)/groundapples.c -o $(EXE)
+simple:
+	$(CC) $(CVER) $(CFLAGS) $(SRCS) -o $(EXE)
 
 run:
 	$(EXE)
