@@ -10,15 +10,17 @@ const char *COLORS[] = {"\033[38;5;34m",  "\033[38;5;40m",  "\033[38;5;46m",
 
 void render_tile(tile_t *tile) {
   uint8_t val = tile->content & 0b1111;
-  printf("%s[%c%02d]", (char *)(COLORS)[val], ((tile->content >> 4) + 65), val);
-  printf("\033[m");
+  fprintf(stdout, "%s[%c%02d]\033[m", (char *)(COLORS)[val],
+          ((tile->content >> 4) + 65), val);
 }
+
 void render_map(map_t *map) {
-  printf("\033[1;1H\033[2J");
+  fprintf(stdout, "\033[1;1H\033[2J");
   for (int i = 0; i < MAP_ROWS; i++) {
     for (int j = 0; j < MAP_COLS; j++) {
       render_tile(&map->tiles[i][j]);
     }
-    printf("\n");
+    fprintf(stdout, "\n");
   }
+  fflush(stdout);
 }
