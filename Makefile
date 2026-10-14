@@ -16,6 +16,16 @@ INCLUDES = $(wildcard $(INCLUDE)/*.h)
 OBJS     = $(patsubst $(SRC)/%.c,$(OBJ)/%.o,$(SRCS))
 EXE      = $(BIN)/groundapples
 
+.PHONY: all clean
+
+all: dirs go
+
+clean: 
+	rm -rf $(BIN) $(OBJ)
+
+dirs:
+	mkdir -p ./$(BIN) 
+
 list:
 	echo $(OBJS)
 

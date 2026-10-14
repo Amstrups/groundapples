@@ -5,6 +5,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include <unistd.h>
+#include <unistdio.h>
 
 // its ugly and functional
 // fight me
@@ -56,13 +58,21 @@ void roll(uint8_t n, dice_set held) {
   }
 }
 
-uint8_t select(dice_set hand) {
-  printf("Choose something bitch boi:\n");
+void purge_stdin() {
+  int c;
+  while ((c = getchar()) != '\n' && c != EOF)
+    ;
+}
 
-  char choice_buff[32];
+uint8_t select_hand(dice_set hand) {
+  printf("\nChoose something bitch boi:\n");
+
+  char choice_buff[32] = {};
   print_hand(hand);
-  fgets(choice_buff, HAND_SIZE + 1, stdin);
-  fflush(stdin);
+
+  read(STDIN_FILENO, choice_buff, 5);
+  purge_stdin();
+
   if (choice_buff[0] == 'X') {
     return 0;
   }
@@ -75,7 +85,7 @@ uint8_t select(dice_set hand) {
       hand[i] |= 0b10000000;
       break;
     default:
-      printf("unknown input %c", choice_buff[i]);
+      printf("unknown input '%u' at pos %d", choice_buff[i], i);
       return 0;
     }
   }
@@ -107,10 +117,10 @@ void play(char name1[32], char name2[32]) {
     printf("%s's turn!\n", current->name);
 
     roll(locked, hand);
-    locked = select(hand);
+    locked = select_hand(hand);
 
     roll(locked, hand);
-    locked = select(hand);
+    locked = select_hand(hand);
 
     roll(locked, hand);
 
